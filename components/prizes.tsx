@@ -1,4 +1,5 @@
-import { PRIZES } from "@/lib/constants";
+import Image from "next/image";
+import { KIRO_CREDITS, PRIZES } from "@/lib/constants";
 import RetroWindow from "./retro-window";
 import RetroButton from "./retro-button";
 
@@ -37,9 +38,23 @@ export default function Prizes() {
                   {prize.title}
                 </h3>
 
-                {/* Amount */}
-                <div className="font-blanka text-2xl sm:text-3xl tracking-wider text-[var(--cf-blue)] mb-5">
-                  {prize.amount}
+                {/* Amount + Kiro credits */}
+                <div className="mb-5">
+                  <div className="font-blanka text-2xl sm:text-3xl tracking-wider text-[var(--cf-blue)]">
+                    {prize.amount}
+                  </div>
+                  {prize.kiro && (
+                    <div className="flex items-center justify-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[var(--cf-blue)] mt-2">
+                      <Image
+                        src="/kiro%20logo.jpeg"
+                        alt=""
+                        width={1326}
+                        height={1600}
+                        className="h-4 w-auto"
+                      />
+                      + {prize.kiro} KIRO CREDITS / MEMBER
+                    </div>
+                  )}
                 </div>
 
                 {/* Perks */}
@@ -64,6 +79,39 @@ export default function Prizes() {
               </div>
             </RetroWindow>
           ))}
+        </div>
+
+        {/* Kiro credits summary */}
+        <div className="mt-6">
+          <RetroWindow title="KIRO CREDITS.EXE" icon="⚡">
+            <div className="retro-inset bg-white p-3 flex justify-center mb-4">
+              <Image
+                src="/kiro%20logo%20with%20name.jpeg"
+                alt="Kiro"
+                width={1600}
+                height={409}
+                className="h-10 sm:h-12 w-auto"
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {KIRO_CREDITS.rows.map((row) => (
+                <div key={row.place} className="retro-inset bg-white p-4 text-center">
+                  <div className="font-mono text-xs text-gray-500 tracking-wider mb-2">
+                    ── {row.place} ──
+                  </div>
+                  <div className="font-blanka text-xl sm:text-2xl tracking-wider text-[var(--cf-blue)]">
+                    {row.credits}
+                  </div>
+                  <div className="font-mono text-xs text-[var(--cf-dark)] mt-2">
+                    {row.detail}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-[var(--cf-inset-light)] mt-4 pt-3 text-center font-mono text-xs text-gray-600">
+              {KIRO_CREDITS.note}
+            </div>
+          </RetroWindow>
         </div>
 
         {/* Recognition note */}

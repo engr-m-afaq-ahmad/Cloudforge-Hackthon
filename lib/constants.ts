@@ -246,6 +246,7 @@ export const PRIZES = [
     title: "WINNER",
     amount: "SHIELD + SWAG",
     icon: "1",
+    kiro: "2,000",
     perks: ["Recognition shield", "AWS swags", "Featured on social media"],
   },
   {
@@ -253,6 +254,7 @@ export const PRIZES = [
     title: "RUNNER UP",
     amount: "SHIELD + SWAG",
     icon: "2",
+    kiro: "1,000",
     perks: ["Recognition shield", "AWS swags", "Featured on social media"],
   },
   {
@@ -260,9 +262,18 @@ export const PRIZES = [
     title: "CERTIFICATES OF PARTICIPATION",
     amount: "CERTIFICATE",
     icon: "3",
+    kiro: "",
     perks: ["Certificate of participation", "Recognition", "Featured on social media"],
   },
 ] as const;
+
+export const KIRO_CREDITS = {
+  rows: [
+    { place: "1ST PLACE", detail: "WINNING TEAM", credits: "2,000 / MEMBER" },
+    { place: "2ND PLACE", detail: "2 RUNNER-UP TEAMS", credits: "1,000 / MEMBER" },
+  ],
+  note: "TEAMS OF UP TO 4 → UP TO 12 PRIZE CODES ACROSS THE TOP 3 TEAMS",
+} as const;
 
 export const RULES = [
   {
