@@ -10,6 +10,7 @@
     "admin:create": "node scripts/create-admin.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "better-sqlite3": "^13.2.0",
     "lucide-react": "^0.468.0",
     "next": "16.3.4",
