@@ -8,7 +8,7 @@ import {
 } from "@/app/admin/actions";
 
 type Props = {
-  initial: { url: string; label: string; status: "on" | "off" };
+  initial: { url: string; label: string; status: "on" | "off"; savedBy: string | null };
   username: string;
 };
 
@@ -106,6 +106,11 @@ export default function AdminDashboard({ initial, username }: Props) {
           {pending ? "SAVING..." : "SAVE"}
         </button>
       </form>
+
+      <div className="retro-inset bg-white px-3 py-2 text-xs font-mono text-gray-600">
+        LINK LAST SAVED BY:{" "}
+        <b className="text-gray-900">{initial.savedBy || "—"}</b>
+      </div>
     </div>
   );
 }

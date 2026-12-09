@@ -60,3 +60,19 @@ try {
   }
 }
 db.close();
+
+// Keep admins.json (seed source for fresh deploys) in sync — no env vars.
+const jsonFile = path.join(process.cwd(), "admins.json");
+let jsonAdmins = [];
+try {
+  const parsed = JSON.parse(fs.readFileSync(jsonFile, "utf8"));
+  if (Array.isArray(parsed.admins)) jsonAdmins = parsed.admins;
+} catch {
+  jsonAdmins = [];
+}
+const idx = jsonAdmins.findIndex((a) => a.username === username);
+const entry = { username, password_hash: stored };
+if (idx >= 0) jsonAdmins[idx] = entry;
+else jsonAdmins.push(entry);
+fs.writeFileSync(jsonFile, JSON.stringify({ admins: jsonAdmins }, null, 2) + "\n");
+console.log(`Admin "${username}" saved in ${jsonFile}`);

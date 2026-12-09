@@ -32,7 +32,8 @@ export async function saveSubmissionAction(
   _prev: SaveState,
   formData: FormData
 ): Promise<SaveState> {
-  if (!(await getSessionUser())) return { error: "Not authenticated." };
+  const user = await getSessionUser();
+  if (!user) return { error: "Not authenticated." };
   if (countAdmins() === 0) return { error: "No admin configured." };
 
   const url = String(formData.get("url") || "").trim();
@@ -52,8 +53,10 @@ export async function saveSubmissionAction(
   const a = setSetting("submission_url", url);
   const b = setSetting("submission_label", label);
   const c = setSetting("submission_status", status);
-  if (!a || !b || !c) return { error: "Database unavailable — could not save." };
+  const d = setSetting("submission_saved_by", user);
+  if (!a || !b || !c || !d) return { error: "Database unavailable — could not save." };
 
   revalidatePath("/");
+  revalidatePath("/admin");
   return { ok: true };
 }
