@@ -3,15 +3,31 @@
 import { useState, useEffect } from "react";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 
+type SubmissionLink = { url: string; label: string };
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [time, setTime] = useState("--:--:--");
+  const [submission, setSubmission] = useState<SubmissionLink | null>(null);
 
   useEffect(() => {
     const update = () => setTime(new Date().toLocaleTimeString("en-US", { hour12: false }));
     update();
     const i = setInterval(update, 1000);
     return () => clearInterval(i);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/submission-link")
+      .then((r) => r.json())
+      .then((data: { link: SubmissionLink | null }) => {
+        if (!cancelled && data?.link?.url) setSubmission(data.link);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -36,6 +52,16 @@ export default function Navbar() {
               [{link.label.toUpperCase()}]
             </a>
           ))}
+          {submission && (
+            <a
+              href={submission.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white bg-emerald-700 hover:bg-emerald-600 px-2.5 py-1.5 font-bold"
+            >
+              [{submission.label.toUpperCase()}]
+            </a>
+          )}
           <a
             href="#register"
             className="text-white bg-[var(--cf-blue)] hover:bg-[var(--cf-blue)]/80 px-3.5 py-1.5 ml-1 font-bold"
@@ -92,6 +118,17 @@ export default function Navbar() {
                 </a>
               ))}
               <div className="border-t border-[var(--cf-gray)] my-2" />
+              {submission && (
+                <a
+                  href={submission.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm font-mono text-white bg-emerald-700 px-2.5 py-2 cursor-pointer"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <span>{submission.label.toUpperCase()}.EXE</span>
+                </a>
+              )}
               <a
                 href="#register"
                 className="flex items-center gap-2 text-sm font-mono text-white bg-[var(--cf-title-bar)] px-2.5 py-2 cursor-pointer"
