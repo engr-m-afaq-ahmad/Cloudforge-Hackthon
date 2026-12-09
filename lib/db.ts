@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import Database from "better-sqlite3";
@@ -146,5 +147,25 @@ export function countAdmins(): number {
     return row.n;
   } catch {
     return 0;
+  }
+}
+
+/**
+ * Deploys start with an empty database, so seed an admin from env vars
+ * (ADMIN_USERNAME / ADMIN_PASSWORD) the first time the admin page is hit.
+ * Local databases that already have users are left untouched.
+ */
+export function ensureAdminSeeded(): void {
+  try {
+    if (countAdmins() > 0) return;
+    const username = process.env.ADMIN_USERNAME;
+    const password = process.env.ADMIN_PASSWORD;
+    if (!username || !password || password.length < 8) return;
+    const salt = crypto.randomBytes(16).toString("hex");
+    const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+    createAdmin(username, `${salt}:${hash}`);
+    console.log(`[db] seeded admin "${username}"`);
+  } catch (err) {
+    console.error("[db] ensureAdminSeeded failed:", err);
   }
 }

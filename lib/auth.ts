@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { findAdmin } from "./db";
 
 const COOKIE = "cf_admin_session";
-const SECRET = process.env.ADMIN_SESSION_SECRET || "cloudforge-dev-secret-change-me";
+const SECRET = "cloudforge-admin-session-secret";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
 export function hashPassword(password: string): string {
