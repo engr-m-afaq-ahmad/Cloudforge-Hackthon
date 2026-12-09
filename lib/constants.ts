@@ -40,13 +40,6 @@ export const ABOUT_BLOCKS = [
   },
   {
     number: "02",
-    title: "REGISTRATION",
-    icon: "[*]",
-    description:
-      "Register through the shared link. Teams of 4, with solo members allowed.",
-  },
-  {
-    number: "03",
     title: "EVENT FORMAT",
     icon: "[#]",
     description:
@@ -185,21 +178,13 @@ export const TIMELINE = [
   {
     step: "01",
     time: "TBA",
-    title: "REGISTRATION",
-    description:
-      "Check in at the desk, collect your badge and find your team's table. Every team member must be registered.",
-    status: "TBA",
-  },
-  {
-    step: "02",
-    time: "TBA",
     title: "BRIEFING",
     description:
       "Organizers walk you through the day, the rules and how judging works. Ask your questions here.",
     status: "TBA",
   },
   {
-    step: "03",
+    step: "02",
     time: "TBA",
     title: "ROUND 1",
     description:
@@ -207,7 +192,7 @@ export const TIMELINE = [
     status: "TBA",
   },
   {
-    step: "04",
+    step: "03",
     time: "TBA",
     title: "SHORTLIST ANNOUNCEMENT",
     description:
@@ -215,7 +200,7 @@ export const TIMELINE = [
     status: "TBA",
   },
   {
-    step: "05",
+    step: "04",
     time: "TBA",
     title: "ROUND 2 BUILD",
     description:
@@ -223,7 +208,7 @@ export const TIMELINE = [
     status: "TBA",
   },
   {
-    step: "06",
+    step: "05",
     time: "TBA",
     title: "PITCHING",
     description:
@@ -231,7 +216,7 @@ export const TIMELINE = [
     status: "TBA",
   },
   {
-    step: "07",
+    step: "06",
     time: "TBA",
     title: "AWARDS & CLOSING",
     description:
@@ -400,7 +385,6 @@ export const SYSTEM_LOG = [
   { time: "08:00", msg: "CLOUDFORGE OS v2.0 LOADED" },
   { time: "08:30", msg: "AWS SBG UET LAHORE: CONNECTED" },
   { time: "08:45", msg: "NETWORK INTERFACE: CONNECTED" },
-  { time: "09:00", msg: "REGISTRATION MODULE: ACTIVE" },
   { time: "09:30", msg: "BUILDERS CHECKING IN" },
   { time: "10:00", msg: "HACKATHON MODE: ENGAGED" },
 ] as const;

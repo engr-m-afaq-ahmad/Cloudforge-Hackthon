@@ -55,7 +55,7 @@ export default function Timeline() {
 
         {/* Status bar */}
         <div className="border-t border-[var(--cf-inset-light)] px-3 py-1.5 flex items-center justify-between text-xs font-mono text-gray-500 mt-3">
-          <span>7 entries</span>
+          <span>6 entries</span>
           <span>AGENDA: C:\CLOUDFORGE\SCHEDULE.LOG</span>
         </div>
       </RetroWindow>

@@ -7,6 +7,8 @@ import LoadingBar from "./loading-bar";
 import Countdown from "./countdown";
 import { SITE } from "@/lib/constants";
 
+type SubmissionLink = { url: string; label: string };
+
 const BOOT_LINES = [
   "CLOUDFORGE BIOS v2.0",
   "AWS Student Builder Group — UET Lahore",
@@ -25,6 +27,20 @@ export default function Hero() {
   const [visibleLines, setVisibleLines] = useState(0);
   const [bootProgress, setBootProgress] = useState(0);
   const [showPopup, setShowPopup] = useState(true);
+  const [submission, setSubmission] = useState<SubmissionLink | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/submission-link")
+      .then((r) => r.json())
+      .then((data: { link: SubmissionLink | null }) => {
+        if (!cancelled && data?.link?.url) setSubmission(data.link);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (bootPhase === "booting") {
@@ -130,9 +146,16 @@ export default function Hero() {
 
                   {/* CTAs */}
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                    <RetroButton href="#register" primary>
-                      ▶ REGISTER NOW
-                    </RetroButton>
+                    {submission && (
+                      <RetroButton
+                        href={submission.url}
+                        primary
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        ▶ {submission.label.toUpperCase()}
+                      </RetroButton>
+                    )}
                     <RetroButton href="#timeline">
                       VIEW AGENDA
                     </RetroButton>
@@ -144,11 +167,6 @@ export default function Hero() {
                       ── SYSTEM CLOCK ──
                     </div>
                     <Countdown />
-                  </div>
-
-                  {/* Registration status */}
-                  <div className="mt-8 text-xs font-mono text-gray-500 tracking-wider">
-                    &gt; REGISTRATION STATUS: OPEN — TEAM OF 4 (SOLO ALLOWED)
                   </div>
                 </div>
               </RetroWindow>

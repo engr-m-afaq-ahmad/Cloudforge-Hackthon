@@ -51,7 +51,7 @@ export default function About() {
 
         {/* Status bar */}
         <div className="border-t border-[var(--cf-inset-light)] px-3 py-1.5 mt-3 flex items-center justify-between text-xs font-mono text-gray-500">
-          <span>3 modules</span>
+          <span>2 modules</span>
           <span>{SITE.name} INFORMATION SYSTEM</span>
         </div>
       </RetroWindow>

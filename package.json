@@ -28,8 +28,5 @@
     "tailwindcss": "^4",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@11.3.0",
-  "allowScripts": {
-    "better-sqlite3@13.2.0": true
-  }
+  "packageManager": "pnpm@11.3.0"
 }

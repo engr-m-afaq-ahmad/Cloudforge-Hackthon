@@ -62,12 +62,6 @@ export default function Navbar() {
               [{submission.label.toUpperCase()}]
             </a>
           )}
-          <a
-            href="#register"
-            className="text-white bg-[var(--cf-blue)] hover:bg-[var(--cf-blue)]/80 px-3.5 py-1.5 ml-1 font-bold"
-          >
-            [REGISTER]
-          </a>
         </nav>
 
         {/* Window controls */}
@@ -129,13 +123,6 @@ export default function Navbar() {
                   <span>{submission.label.toUpperCase()}.EXE</span>
                 </a>
               )}
-              <a
-                href="#register"
-                className="flex items-center gap-2 text-sm font-mono text-white bg-[var(--cf-title-bar)] px-2.5 py-2 cursor-pointer"
-                onClick={() => setMobileOpen(false)}
-              >
-                <span>REGISTER.EXE</span>
-              </a>
             </div>
           </div>
         </div>

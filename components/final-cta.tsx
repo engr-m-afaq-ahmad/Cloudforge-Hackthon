@@ -1,9 +1,29 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import RetroButton from "./retro-button";
 import LoadingBar from "./loading-bar";
 
+type SubmissionLink = { url: string; label: string };
+
 export default function FinalCTA() {
+  const [submission, setSubmission] = useState<SubmissionLink | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/submission-link")
+      .then((r) => r.json())
+      .then((data: { link: SubmissionLink | null }) => {
+        if (!cancelled && data?.link?.url) setSubmission(data.link);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
-    <section id="register" className="max-w-5xl mx-auto py-12 sm:py-20 px-4 sm:px-8">
+    <section id="submit" className="max-w-5xl mx-auto py-12 sm:py-20 px-4 sm:px-8">
       {/* Full blue screen */}
       <div className="bg-[var(--cf-blue)] border-4 border-[var(--cf-dark)] p-8 sm:p-14 text-center relative overflow-hidden crt-overlay">
         {/* Scanline texture */}
@@ -41,10 +61,6 @@ export default function FinalCTA() {
                 <span>✓</span>
                 <span>NETWORK: CONNECTED</span>
               </div>
-              <div className="flex items-center gap-2.5 text-sm font-mono text-green-300">
-                <span>✓</span>
-                <span>REGISTRATION: OPEN — DEC 09, 2026</span>
-              </div>
             </div>
           </div>
 
@@ -58,9 +74,17 @@ export default function FinalCTA() {
 
           {/* CTA */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <RetroButton href="#register" primary className="!text-base !px-8 !py-3">
-              ▶ REGISTER NOW
-            </RetroButton>
+            {submission && (
+              <RetroButton
+                href={submission.url}
+                primary
+                target="_blank"
+                rel="noopener noreferrer"
+                className="!text-base !px-8 !py-3"
+              >
+                ▶ {submission.label.toUpperCase()}
+              </RetroButton>
+            )}
           </div>
 
           {/* Floating popups */}
